@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // Run instantly before anything renders — hide banner if already decided
+  (function() {
+    if (document.cookie.indexOf('cookie_decision=1') !== -1 || localStorage.getItem('cookie_decision') === '1') {
+      document.addEventListener('DOMContentLoaded', function() {
+        var b = document.getElementById('cookie-banner');
+        if (b) b.style.display = 'none';
+      });
+    }
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Accès sur sélection uniquement</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: #ccc9c2;
+    overflow: hidden;
+  }
+
+  .bg {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 10%, rgba(255,255,255,0.4) 0%, transparent 55%),
+      linear-gradient(160deg, rgba(216,213,206,0.4) 0%, rgba(197,194,187,0.6) 100%),
+      url('form.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .bg::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='900'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='900' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .window-light {
+    position: fixed;
+    top: 0; right: 0;
+    width: 38%; height: 100%;
+    background: linear-gradient(200deg, rgba(210,205,195,0.5) 0%, rgba(195,190,180,0.2) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ── LANGUAGE SWITCHER ── */
+  .lang-switcher {
+    position: fixed;
+    top: 22px;
+    right: 32px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid rgba(160,150,130,0.6);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .lang-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 7px 11px;
+    cursor: pointer;
+    border: none;
+    background: rgba(230,226,218,0.7);
+    color: #2a2620;
+    transition: all 0.22s;
+    line-height: 1;
+    backdrop-filter: blur(6px);
+  }
+  .lang-btn.active { background: #c9972a; color: #fff; }
+  .lang-btn:not(.active):hover { background: rgba(201,151,42,0.18); }
+  .lang-sep { width: 1px; height: 16px; background: rgba(160,150,130,0.6); flex-shrink: 0; }
+
+  .page-center {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+    padding: 0 20px;
+  }
+
+  .stars { display: flex; gap: 7px; margin-bottom: 20px; }
+  .stars svg { width: 22px; height: 22px; }
+
+  .title {
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 400;
+    color: #1a1815;
+    text-align: center;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.3);
+  }
+
+  .ornament { display: flex; align-items: center; gap: 0; margin-bottom: 28px; width: 240px; }
+  .ornament-line { flex: 1; height: 0.75px; background: linear-gradient(90deg, transparent, #b89235, transparent); }
+  .ornament svg { width: 24px; height: 14px; flex-shrink: 0; }
+
+  .card {
+    background: rgba(230,226,218,0.88);
+    backdrop-filter: blur(8px);
+    border-radius: 3px;
+    padding: 30px 30px 26px;
+    width: 100%;
+    box-shadow:
+      0 2px 0 rgba(255,255,255,0.5) inset,
+      0 -1px 0 rgba(0,0,0,0.08) inset,
+      0 12px 60px rgba(0,0,0,0.2),
+      0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #2a2620;
+    margin-bottom: 7px;
+    letter-spacing: 0.01em;
+  }
+  .field input {
+    display: block;
+    width: 100%;
+    height: 40px;
+    background: rgba(245,242,235,0.7);
+    border: 0.75px solid rgba(160,150,130,0.5);
+    border-radius: 2px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #1a1815;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .field input:focus {
+    border-color: rgba(180,145,50,0.7);
+    background: rgba(255,255,255,0.9);
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #f0e0b0;
+    background: linear-gradient(180deg, #8c6d24 0%, #7a5e1c 30%, #6a5018 70%, #5e461a 100%);
+    box-shadow:
+      0 1px 0 rgba(255,220,120,0.25) inset,
+      0 -1px 0 rgba(0,0,0,0.3) inset,
+      0 4px 16px rgba(0,0,0,0.25);
+    transition: filter 0.15s, transform 0.1s;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,220,130,0.12), transparent);
+    pointer-events: none;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:active { transform: scale(0.99); filter: brightness(0.97); }
+
+  /* ===========================
+   COOKIE BANNER
+=========================== */
+.cookie-banner {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a2118;
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  font-size: 13px;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  word-break: normal;
+  white-space: normal;
+}
+
+.cookie-banner p {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.cookie-banner button {
+  background: #c9972a;
+  border: none;
+  padding: 8px 20px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cookie-banner .btn-refuse {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #ccc;
+}
+
+.cookie-banner .btn-refuse:hover {
+  border-color: #fff;
+  color: #fff;
+}
+</style>
+  </head>
+<body>
+
+<div class="bg"></div>
+<div class="window-light"></div>
+
+<!-- ── LANGUAGE SWITCHER ── -->
+<div class="lang-switcher">
+  <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+  <div class="lang-sep"></div>
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- Thank-you message -->
+<div id="sel-thankyou" style="display:none; position:relative; z-index:10; background:rgba(230,226,218,0.95); backdrop-filter:blur(8px); border-radius:3px; padding:40px 30px; width:100%; max-width:480px; margin:0 20px; text-align:center; box-shadow:0 12px 60px rgba(0,0,0,0.2);">
+  <div style="display:flex;gap:7px;justify-content:center;margin-bottom:20px;">
+    <svg viewBox="0 0 22 22" width="22" height="22" fill="none"><polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a"/></svg>
+    <svg viewBox="0 0 22 22" width="22" height="22" fill="none"><polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a"/></svg>
+    <svg viewBox="0 0 22 22" width="22" height="22" fill="none"><polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a"/></svg>
+  </div>
+  <p id="sel-thankyou-text" style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:#1a1815; line-height:1.85;"></p>
+</div>
+
+<div class="page-center" id="sel-form-wrap">
+
+  <div class="stars">
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a" stroke="#a87820" stroke-width="0.5" stroke-linejoin="round"/>
+      <polygon points="11,3 13.3,8.6 19.5,9.2 15,13.4 16.4,19.5 11,16.4 5.6,19.5 7,13.4 2.5,9.2 8.7,8.6" fill="url(#sg)" opacity="0.6"/>
+      <defs><linearGradient id="sg" x1="11" y1="1" x2="11" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f5d070"/><stop offset="100%" stop-color="#a07020"/></linearGradient></defs>
+    </svg>
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a" stroke="#a87820" stroke-width="0.5" stroke-linejoin="round"/>
+      <polygon points="11,3 13.3,8.6 19.5,9.2 15,13.4 16.4,19.5 11,16.4 5.6,19.5 7,13.4 2.5,9.2 8.7,8.6" fill="url(#sg2)" opacity="0.6"/>
+      <defs><linearGradient id="sg2" x1="11" y1="1" x2="11" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f5d070"/><stop offset="100%" stop-color="#a07020"/></linearGradient></defs>
+    </svg>
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a" stroke="#a87820" stroke-width="0.5" stroke-linejoin="round"/>
+      <polygon points="11,3 13.3,8.6 19.5,9.2 15,13.4 16.4,19.5 11,16.4 5.6,19.5 7,13.4 2.5,9.2 8.7,8.6" fill="url(#sg3)" opacity="0.6"/>
+      <defs><linearGradient id="sg3" x1="11" y1="1" x2="11" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f5d070"/><stop offset="100%" stop-color="#a07020"/></linearGradient></defs>
+    </svg>
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a" stroke="#a87820" stroke-width="0.5" stroke-linejoin="round"/>
+      <polygon points="11,3 13.3,8.6 19.5,9.2 15,13.4 16.4,19.5 11,16.4 5.6,19.5 7,13.4 2.5,9.2 8.7,8.6" fill="url(#sg4)" opacity="0.6"/>
+      <defs><linearGradient id="sg4" x1="11" y1="1" x2="11" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f5d070"/><stop offset="100%" stop-color="#a07020"/></linearGradient></defs>
+    </svg>
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="11,1 13.9,7.9 21.5,8.6 16,13.5 17.7,21 11,17.3 4.3,21 6,13.5 0.5,8.6 8.1,7.9" fill="#c8952a" stroke="#a87820" stroke-width="0.5" stroke-linejoin="round"/>
+      <polygon points="11,3 13.3,8.6 19.5,9.2 15,13.4 16.4,19.5 11,16.4 5.6,19.5 7,13.4 2.5,9.2 8.7,8.6" fill="url(#sg5)" opacity="0.6"/>
+      <defs><linearGradient id="sg5" x1="11" y1="1" x2="11" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f5d070"/><stop offset="100%" stop-color="#a07020"/></linearGradient></defs>
+    </svg>
+  </div>
+
+  <h1 class="title" data-fr="Accès sur sélection uniquement" data-en="Access by selection only">Accès sur sélection uniquement</h1>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <svg viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L22 7 L12 12 L2 7 Z" fill="none" stroke="#b89235" stroke-width="0.75"/>
+      <circle cx="12" cy="7" r="1.5" fill="#b89235"/>
+    </svg>
+    <div class="ornament-line"></div>
+  </div>
+
+  <form class="card" id="selection-form" action="https://formspree.io/f/xqegbpeg" method="POST">
+    <input type="hidden" name="_subject" value="Nouvelle candidature - 1M Partners">
+    <div class="field">
+      <label data-fr="Pseudo TikTok" data-en="TikTok username">Pseudo TikTok</label>
+      <input type="text" name="pseudo" autocomplete="off"
+             data-placeholder-fr="@votre.pseudo" data-placeholder-en="@your.username"
+             placeholder="@votre.pseudo" />
+    </div>
+    <div class="field">
+      <label data-fr="Email" data-en="Email">Email</label>
+      <input type="email" name="email" autocomplete="off"
+             data-placeholder-fr="votre@email.com" data-placeholder-en="your@email.com"
+             placeholder="votre@email.com" />
+    </div>
+    <div class="field">
+      <label data-fr="Nombre d'abonnés" data-en="Number of followers">Nombre d'abonnés</label>
+      <input type="text" name="abonnes" autocomplete="off"
+             data-placeholder-fr="ex: 10k" data-placeholder-en="e.g. 10k"
+             placeholder="ex: 10k" />
+    </div>
+    <div class="field">
+      <label data-fr="Lien du profil" data-en="Profile link">Lien du profil</label>
+      <input type="text" name="lien" autocomplete="off"
+             data-placeholder-fr="https://..." data-placeholder-en="https://..."
+             placeholder="https://..." />
+    </div>
+    <div class="field">
+      <label data-fr="Objectif en 1 phrase" data-en="Goal in 1 sentence">Objectif en 1 phrase</label>
+      <input type="text" name="objectif" autocomplete="off"
+             data-placeholder-fr="Décrivez votre vision..." data-placeholder-en="Describe your vision..."
+             placeholder="Décrivez votre vision..." />
+    </div>
+    <button class="btn" type="submit" data-fr="ACCÉDER À LA SÉLECTION" data-en="ACCESS THE SELECTION">ACCÉDER À LA SÉLECTION</button>
+  </form>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+      el.innerHTML = lang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('[data-placeholder-fr][data-placeholder-en]').forEach(el => {
+      el.placeholder = lang === 'fr' ? el.getAttribute('data-placeholder-fr') : el.getAttribute('data-placeholder-en');
+    });
+    localStorage.setItem('1mp-lang', lang);
+    document.documentElement.lang = lang === 'fr' ? 'fr' : 'en';
+  }
+  (function() {
+    const saved = localStorage.getItem('1mp-lang') || 'en';
+    setLang(saved);
+  })();
+
+  // ── Form submission ──
+  const selForm = document.getElementById('selection-form');
+  const selThankyou = document.getElementById('sel-thankyou');
+  const selFormWrap = document.getElementById('sel-form-wrap');
+  const selThankyouText = document.getElementById('sel-thankyou-text');
+
+  const selMessages = {
+    fr: 'Merci pour votre candidature.<br>Notre équipe l\'examine actuellement et reviendra vers vous sous 24h.',
+    en: 'Thank you for your application.<br>Our team is currently reviewing it and will get back to you within 24h.'
+  };
+
+  if (selForm) {
+    selForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const formData = new FormData(selForm);
+      try {
+        const res = await fetch(selForm.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          const lang = localStorage.getItem('1mp-lang') || 'en';
+          selThankyouText.innerHTML = selMessages[lang];
+          selThankyou.style.display = 'block';
+          selFormWrap.style.display = 'none';
+        }
+      } catch(err) {
+        console.error(err);
+      }
+    });
+  }
+</script>
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" class="cookie-banner">
+  <p>This website uses cookies to improve your experience.</p>
+  <button onclick="acceptCookies()">Accept</button>
+  <button class="btn-refuse" onclick="refuseCookies()">Refuse</button>
+</div>
+
+<script>
+function acceptCookies() {
+  document.cookie = "cookie_decision=1; max-age=31536000; path=/";
+  localStorage.setItem('cookie_decision', '1');
+  document.getElementById("cookie-banner").style.display = "none";
+}
+function refuseCookies() {
+  document.cookie = "cookie_decision=1; max-age=31536000; path=/";
+  localStorage.setItem('cookie_decision', '1');
+  document.getElementById("cookie-banner").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

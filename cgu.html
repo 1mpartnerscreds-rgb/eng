@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // Run instantly before anything renders — hide banner if already decided
+  (function() {
+    if (document.cookie.indexOf('cookie_decision=1') !== -1 || localStorage.getItem('cookie_decision') === '1') {
+      document.addEventListener('DOMContentLoaded', function() {
+        var b = document.getElementById('cookie-banner');
+        if (b) b.style.display = 'none';
+      });
+    }
+  })();
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CGU & Politique de Confidentialité - 1M Partners</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    .legal-hero {
+      position: relative;
+      width: 100%;
+      min-height: 450px;
+      background-image: url('header.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 80px;
+    }
+    .legal-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+    }
+    .legal-hero h1 {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 6vw, 3.5rem);
+      color: #fff;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .legal-content {
+      max-width: 1000px;
+      margin: -60px auto 100px;
+      padding: 80px 8%;
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+      background-image: url('form.png');
+      background-size: cover;
+      background-position: center;
+      background-color: #ffffff;
+      line-height: 1.8;
+      color: #2a2118;
+    }
+    .legal-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #1a1a1a;
+      margin: 50px 0 25px;
+      border-bottom: 1px solid #c9a45c;
+      padding-bottom: 10px;
+      display: block;
+      font-weight: 700;
+    }
+    .legal-content h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 35px;
+      color: #8b6914;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .legal-content p, .legal-content ul { margin-bottom: 20px; font-size: 1rem; }
+    .legal-content ul { padding-left: 20px; list-style-type: square; }
+    .divider-gold { height: 1px; background: linear-gradient(90deg, transparent, #c9a45c, transparent); margin: 60px 0; border: none; opacity: 0.5; }
+    .footer-brand .nav-logo { margin-left: 0 !important; margin-top: 0 !important; transform: none !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px 4px;
+      background: none;
+      border: none;
+      z-index: 210;
+      flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: #2a2118; transition: all 0.3s; transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 960px) {
+      .navbar {
+        position: fixed !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        padding: 12px 20px !important;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      }
+      .nav-links { display: none !important; }
+      .navbar > .lang-switcher { display: none !important; }
+      .hamburger { display: flex !important; }
+      .legal-hero { padding-top: 90px !important; min-height: 260px !important; }
+    }
+    @media (max-width: 640px) {
+      .legal-hero { min-height: 220px !important; }
+      .legal-content { margin: -20px 12px 50px !important; padding: 30px 18px !important; }
+      .legal-section-title { font-size: clamp(1.1rem, 4vw, 1.5rem) !important; }
+      .footer-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+      .main-footer { padding: 48px 20px 24px !important; }
+    }
+
+    /* ── LANGUAGE SWITCHER ── */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      margin-left: 16px;
+      border: 1.5px solid #a89880;
+      overflow: hidden;
+    }
+    .lang-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      padding: 8px 11px; cursor: pointer; border: none;
+      background: transparent; color: #3a3028; transition: all 0.22s; line-height: 1;
+    }
+    .lang-btn.active { background: #c9972a; color: #fff; }
+    .lang-btn:not(.active):hover { background: rgba(201,151,42,0.12); }
+    .lang-sep { width: 1px; height: 16px; background: #a89880; flex-shrink: 0; }
+
+    /* Hide/show language blocks */
+    .lang-block-en { display: none; }
+  </style>
+  </head>
+<body class="contact-page">
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="logo.png" alt="1M Logo" class="logo-img">
+      <span class="logo-partners">PARTNERS</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" data-fr="ACCUEIL" data-en="HOME">ACCUEIL</a></li>
+      <li><span class="nav-divider">|</span></li>
+      <li><a href="notre-agence.html" data-fr="NOTRE AGENCE" data-en="OUR AGENCY">NOTRE AGENCE</a></li>
+      <li><span class="nav-divider">|</span></li>
+      <li><a href="contact.html" data-fr="CONTACT" data-en="CONTACT">CONTACT</a></li>
+      <li>
+        <a href="selection-form.html" style="text-decoration: none;">
+          <button class="btn-candidature-nav" data-fr="DÉPOSER MA CANDIDATURE" data-en="SUBMIT MY APPLICATION">DÉPOSER MA CANDIDATURE</button>
+        </a>
+      </li>
+    </ul>
+    <div class="lang-switcher">
+      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+      <div class="lang-sep"></div>
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="menuClose">&#10005;</button>
+    <a href="index.html" data-fr="ACCUEIL" data-en="HOME">ACCUEIL</a>
+    <a href="notre-agence.html" data-fr="NOTRE AGENCE" data-en="OUR AGENCY">NOTRE AGENCE</a>
+    <a href="contact.html" data-fr="CONTACT" data-en="CONTACT">CONTACT</a>
+    <a href="selection-form.html" style="text-decoration:none;">
+      <button class="btn-candidature-nav" data-fr="DÉPOSER MA CANDIDATURE" data-en="SUBMIT MY APPLICATION">DÉPOSER MA CANDIDATURE</button>
+    </a>
+    <div class="lang-switcher">
+      <button class="lang-btn" id="mob-btn-fr" onclick="setLang('fr')">FR</button>
+      <div class="lang-sep"></div>
+      <button class="lang-btn active" id="mob-btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <header class="legal-hero">
+    <h1 data-fr="Informations Légales" data-en="Legal Information">Informations Légales</h1>
+  </header>
+
+  <main class="legal-content">
+
+    <!-- ══════════════════════════════
+         PRIVACY POLICY — FR
+    ══════════════════════════════ -->
+    <div class="lang-block-fr">
+      <h2 class="legal-section-title">1. Politique de Confidentialité</h2>
+      <p>La présente politique de confidentialité a pour objectif d'informer les utilisateurs du site 1M Partners sur la manière dont leurs données personnelles sont collectées, utilisées et protégées.</p>
+      <p><strong>Le responsable du traitement est :</strong><br>1M Partners LTD<br><a href="mailto:contact@1mpartners.com" style="color:inherit;text-decoration:none;">contact@1mpartners.com</a></p>
+      <hr class="divider-gold">
+      <h3>2. Données collectées</h3>
+      <p>Nous pouvons collecter les données suivantes :</p>
+      <ul>
+        <li>Nom / prénom</li>
+        <li>Adresse email</li>
+        <li>Numéro de téléphone</li>
+        <li>Données de connexion (IP, navigateur)</li>
+        <li>Informations fournies via formulaire (candidature, contact, etc.)</li>
+      </ul>
+      <h3>3. Finalités de la collecte</h3>
+      <p>Les données sont collectées pour :</p>
+      <ul>
+        <li>Répondre aux demandes via formulaire</li>
+        <li>Gérer les candidatures (créateurs / partenaires)</li>
+        <li>Améliorer l'expérience utilisateur</li>
+        <li>Assurer la sécurité du site</li>
+        <li>Respecter les obligations légales</li>
+      </ul>
+      <h3>4. Base légale</h3>
+      <p>Le traitement repose sur :</p>
+      <ul>
+        <li>Consentement de l'utilisateur</li>
+        <li>Exécution d'un contrat ou pré-contrat</li>
+        <li>Obligations légales</li>
+        <li>Intérêt légitime de l'entreprise</li>
+      </ul>
+      <h3>5. Durée de conservation</h3>
+      <p>Les données sont conservées :</p>
+      <ul>
+        <li>3 ans pour les prospects</li>
+        <li>5 ans pour les données contractuelles</li>
+        <li>Jusqu'à retrait du consentement si applicable</li>
+      </ul>
+      <h3>6. Partage des données</h3>
+      <p>Les données ne sont jamais vendues. Elles peuvent être partagées uniquement avec :</p>
+      <ul>
+        <li>Prestataires techniques (hébergement, paiement)</li>
+        <li>Autorités légales si obligation</li>
+      </ul>
+      <h3>7. Sécurité</h3>
+      <p>Nous mettons en place des mesures de sécurité :</p>
+      <ul>
+        <li>Hébergement sécurisé</li>
+        <li>Accès limité aux données</li>
+        <li>Protocoles de protection (SSL)</li>
+      </ul>
+      <h3>8. Droits des utilisateurs</h3>
+      <p>Conformément au RGPD, vous disposez des droits suivants :</p>
+      <ul>
+        <li>Droit d'accès</li>
+        <li>Droit de rectification</li>
+        <li>Droit à l'effacement</li>
+        <li>Droit d'opposition</li>
+        <li>Droit à la portabilité</li>
+      </ul>
+      <p>📩 Pour exercer vos droits : <a href="mailto:contact@1mpartners.com" style="color:inherit;text-decoration:none;">contact@1mpartners.com</a></p>
+      <h3>9. Cookies</h3>
+      <p>Le site utilise des cookies pour :</p>
+      <ul>
+        <li>Mesure d'audience</li>
+        <li>Fonctionnement du site</li>
+      </ul>
+      <p>Vous pouvez gérer vos préférences via votre navigateur.</p>
+      <h3>10. Modification</h3>
+      <p>Cette politique peut être modifiée à tout moment.<br>Dernière mise à jour : 28 Mars 2026</p>
+      <hr class="divider-gold">
+      <h2 class="legal-section-title">2. CONDITIONS GÉNÉRALES D'UTILISATION (CGU)</h2>
+      <h3>1. Objet</h3>
+      <p>Les présentes CGU définissent les conditions d'utilisation du site 1M Partners.</p>
+      <h3>2. Accès au site</h3>
+      <p>Le site est accessible gratuitement à tout utilisateur disposant d'un accès internet. Les frais d'accès sont à la charge de l'utilisateur.</p>
+      <h3>3. Services proposés</h3>
+      <p>Le site permet :</p>
+      <ul>
+        <li>Mise en relation (créateurs / partenaires)</li>
+        <li>Dépôt de candidatures</li>
+        <li>Accès à des contenus informatifs</li>
+      </ul>
+      <h3>4. Responsabilités</h3>
+      <p>L'éditeur du site ne peut être tenu responsable :</p>
+      <ul>
+        <li>D'erreurs ou bugs</li>
+        <li>D'interruptions du site</li>
+        <li>De l'utilisation faite par l'utilisateur</li>
+      </ul>
+      <h3>5. Compte utilisateur (si applicable)</h3>
+      <p>L'utilisateur s'engage à :</p>
+      <ul>
+        <li>Fournir des informations exactes</li>
+        <li>Ne pas usurper d'identité</li>
+        <li>Protéger ses identifiants</li>
+      </ul>
+      <h3>6. Propriété intellectuelle</h3>
+      <p>Tous les contenus du site sont protégés : Textes, Images, Logo. Toute reproduction est interdite sans autorisation.</p>
+      <h3>7. Données personnelles</h3>
+      <p>Les données sont traitées conformément à la politique RGPD.</p>
+      <h3>8. Comportement de l'utilisateur</h3>
+      <p>L'utilisateur s'engage à ne pas : utiliser le site à des fins illégales, nuire au fonctionnement du site ou publier des contenus frauduleux.</p>
+      <h3>9. Suspension / suppression</h3>
+      <p>Le site peut suspendre un utilisateur en cas de non-respect des CGU.</p>
+      <h3>10. Droit applicable</h3>
+      <p>Les présentes CGU sont régies par le droit français.</p>
+      <h3>11. Contact</h3>
+      <p>Pour toute question : <a href="mailto:contact@1mpartners.com" style="color:inherit;text-decoration:none;">contact@1mpartners.com</a></p>
+    </div>
+
+    <!-- ══════════════════════════════
+         PRIVACY POLICY — EN
+    ══════════════════════════════ -->
+    <div class="lang-block-en">
+      <h2 class="legal-section-title">1. Privacy Policy</h2>
+      <p>This privacy policy aims to inform users of the 1M Partners website about how their personal data is collected, used and protected.</p>
+      <p><strong>The data controller is:</strong><br>1M Partners LTD<br><a href="mailto:contact@1mpartners.com" style="color:inherit;text-decoration:none;">contact@1mpartners.com</a></p>
+      <hr class="divider-gold">
+      <h3>2. Data collected</h3>
+      <p>We may collect the following data:</p>
+      <ul>
+        <li>First and last name</li>
+        <li>Email address</li>
+        <li>Phone number</li>
+        <li>Connection data (IP address, browser)</li>
+        <li>Information submitted via forms (application, contact, etc.)</li>
+      </ul>
+      <h3>3. Purposes of collection</h3>
+      <p>Data is collected in order to:</p>
+      <ul>
+        <li>Respond to form submissions</li>
+        <li>Manage applications (creators / partners)</li>
+        <li>Improve the user experience</li>
+        <li>Ensure website security</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+      <h3>4. Legal basis</h3>
+      <p>Processing is based on:</p>
+      <ul>
+        <li>User consent</li>
+        <li>Performance of a contract or pre-contract</li>
+        <li>Legal obligations</li>
+        <li>Legitimate interest of the company</li>
+      </ul>
+      <h3>5. Retention period</h3>
+      <p>Data is retained for:</p>
+      <ul>
+        <li>3 years for prospects</li>
+        <li>5 years for contractual data</li>
+        <li>Until consent is withdrawn, where applicable</li>
+      </ul>
+      <h3>6. Data sharing</h3>
+      <p>Data is never sold. It may only be shared with:</p>
+      <ul>
+        <li>Technical service providers (hosting, payment)</li>
+        <li>Legal authorities where required by law</li>
+      </ul>
+      <h3>7. Security</h3>
+      <p>We implement the following security measures:</p>
+      <ul>
+        <li>Secure hosting</li>
+        <li>Restricted access to data</li>
+        <li>Protection protocols (SSL)</li>
+      </ul>
+      <h3>8. User rights</h3>
+      <p>In accordance with the GDPR, you have the following rights:</p>
+      <ul>
+        <li>Right of access</li>
+        <li>Right to rectification</li>
+        <li>Right to erasure</li>
+        <li>Right to object</li>
+        <li>Right to data portability</li>
+      </ul>
+      <p>📩 To exercise your rights: <a href="mailto:contact@1mpartners.com" style="color:inherit;text-decoration:none;">contact@1mpartners.com</a></p>
+      <h3>9. Cookies</h3>
+      <p>The website uses cookies for:</p>
+      <ul>
+        <li>Audience measurement</li>
+        <li>Website functionality</li>
+      </ul>
+      <p>You can manage your preferences through your browser settings.</p>
+      <h3>10. Amendments</h3>
+      <p>This policy may be amended at any time.<br>Last updated: 28 March 2026</p>
+      <hr class="divider-gold">
+      <h2 class="legal-section-title">2. GENERAL TERMS OF USE (GTU)</h2>
+      <h3>1. Purpose</h3>
+      <p>These General Terms of Use define the conditions of use of the 1M Partners website.</p>
+      <h3>2. Access to the site</h3>
+      <p>The website is freely accessible to any user with an internet connection. Access costs are the sole responsibility of the user.</p>
+      <h3>3. Services offered</h3>
+      <p>The website enables:</p>
+      <ul>
+        <li>Connections between creators and partners</li>
+        <li>Submission of applications</li>
+        <li>Access to informational content</li>
+      </ul>
+      <h3>4. Liability</h3>
+      <p>The website publisher cannot be held liable for:</p>
+      <ul>
+        <li>Errors or bugs</li>
+        <li>Website interruptions</li>
+        <li>Use made of the site by the user</li>
+      </ul>
+      <h3>5. User account (if applicable)</h3>
+      <p>The user agrees to:</p>
+      <ul>
+        <li>Provide accurate information</li>
+        <li>Not impersonate another person</li>
+        <li>Keep their login credentials secure</li>
+      </ul>
+      <h3>6. Intellectual property</h3>
+      <p>All content on the website is protected: texts, images and logo. Any reproduction is prohibited without prior authorisation.</p>
+      <h3>7. Personal data</h3>
+      <p>Data is processed in accordance with the GDPR policy.</p>
+      <h3>8. User conduct</h3>
+      <p>The user agrees not to: use the website for illegal purposes, interfere with the functioning of the website, or publish fraudulent content.</p>
+      <h3>9. Suspension / deletion</h3>
+      <p>The website may suspend a user in the event of non-compliance with these Terms of Use.</p>
+      <h3>10. Applicable law</h3>
+      <p>These General Terms of Use are governed by French law.</p>
+      <h3>11. Contact</h3>
+      <p>For any enquiries: <a href="mailto:contact@1mpartners.com" style="color:inherit;text-decoration:none;">contact@1mpartners.com</a></p>
+    </div>
+
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="logo.png" alt="1M Logo" class="logo-img" style="filter: brightness(0) invert(1);">
+          <span class="logo-partners" style="color: #ccc;">PARTNERS</span>
+        </div>
+        <p style="margin-top: 20px;" data-fr="Agence spécialisée dans la croissance TikTok.<br>Nous transformons votre audience en revenus." data-en="Agency specialised in TikTok growth.<br>We turn your audience into revenue.">Agence spécialisée dans la croissance TikTok.<br>Nous transformons votre audience en revenus.</p>
+      </div>
+      <div class="footer-nav">
+        <h4 data-fr="Navigation" data-en="Navigation">Navigation</h4>
+        <a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+        <a href="notre-agence.html" data-fr="Notre agence" data-en="Our agency">Notre agence</a>
+        <a href="contact.html" data-fr="Devenir partenaire" data-en="Become a partner">Devenir partenaire</a>
+        <a href="selection-form.html" data-fr="Déposer ma candidature" data-en="Submit my application">Déposer ma candidature</a>
+        <a href="cgu.html" data-fr="CGU" data-en="Terms of Use">CGU</a>
+      </div>
+      <div class="footer-contact">
+        <h4 data-fr="Contact" data-en="Contact">Contact</h4>
+        <p><i class="fa-regular fa-envelope" style="color:#c9a45c;margin-right:10px;"></i> contact@1mpartners.com</p>
+        <p><i class="fa-regular fa-clock" style="color:#c9a45c;margin-right:10px;"></i>
+          <span data-fr="Réponse sous 24h en moyenne" data-en="Average response within 24h">Réponse sous 24h en moyenne</span>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 1M Partners. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span>
+    </div>
+  </footer>
+
+    <script>
+    function setLang(lang) {
+      ['btn-fr','btn-en','mob-btn-fr','mob-btn-en'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id.endsWith(lang === 'fr' ? 'fr' : 'en'));
+      });
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+        el.innerHTML = lang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+      });
+      // Show/hide lang blocks
+      document.querySelectorAll('.lang-block-fr').forEach(el => el.style.display = lang === 'fr' ? '' : 'none');
+      document.querySelectorAll('.lang-block-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+      localStorage.setItem('1mp-lang', lang);
+      document.documentElement.lang = lang;
+    }
+    (function() {
+      const saved = localStorage.getItem('1mp-lang') || 'en';
+      setLang(saved);
+    })();
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose  = document.getElementById('menuClose');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+      });
+    }
+    if (menuClose) {
+      menuClose.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  </script>
+
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" class="cookie-banner">
+  <p>This website uses cookies to improve your experience.</p>
+  <button onclick="acceptCookies()">Accept</button>
+  <button class="btn-refuse" onclick="refuseCookies()">Refuse</button>
+</div>
+<script>
+function acceptCookies() {
+  document.cookie = "cookie_decision=1; max-age=31536000; path=/";
+  localStorage.setItem('cookie_decision', '1');
+  document.getElementById("cookie-banner").style.display = "none";
+}
+function refuseCookies() {
+  document.cookie = "cookie_decision=1; max-age=31536000; path=/";
+  localStorage.setItem('cookie_decision', '1');
+  document.getElementById("cookie-banner").style.display = "none";
+}
+
+</script>
+</body>
+</html>
